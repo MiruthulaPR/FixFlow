@@ -15,8 +15,11 @@ const getDashboardData = async (req, res) => {
             recentIssues
         ] = await Promise.all([
             Issue.countDocuments(),
+
             Issue.countDocuments({ status: "Pending" }),
+
             Issue.countDocuments({ status: "In Progress" }),
+
             Issue.countDocuments({ status: "Resolved" }),
 
             Issue.aggregate([
@@ -61,7 +64,7 @@ const getDashboardData = async (req, res) => {
 
         const topIssues = await Issue.find({
             _id: { $in: topIssueIds }
-        });
+        }).populate("createdBy", "name");
 
         const topSupportedIssues = topSupported.map(item => {
             const issue = topIssues.find(
@@ -88,6 +91,8 @@ const getDashboardData = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Dashboard data error:", error.message);
+
         res.status(500).json({
             message: "Failed to fetch dashboard data"
         });

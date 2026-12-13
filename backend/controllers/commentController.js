@@ -1,19 +1,29 @@
 
+const mongoose = require("mongoose");
 const Comment = require("../models/Comment");
 const Issue = require("../models/Issue");
 
+// Create Comment
 const createComment = async (req, res) => {
     try {
         const { text } = req.body;
         const { issueId } = req.params;
 
-        if (!text || !text.trim()) {
+        if (!mongoose.isValidObjectId(issueId)) {
+            return res.status(400).json({
+                message: "Invalid issue ID"
+            });
+        }
+
+        if (typeof text !== "string" || !text.trim()) {
             return res.status(400).json({
                 message: "Comment cannot be empty"
             });
         }
 
-        if (text.trim().length > 1000) {
+        const cleanText = text.trim();
+
+        if (cleanText.length > 1000) {
             return res.status(400).json({
                 message: "Comment cannot exceed 1000 characters"
             });
@@ -30,7 +40,7 @@ const createComment = async (req, res) => {
         const comment = await Comment.create({
             issue: issueId,
             author: req.user.id,
-            text: text.trim()
+            text: cleanText
         });
 
         res.status(201).json({
@@ -44,15 +54,24 @@ const createComment = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Create comment error:", error.message);
+
         res.status(500).json({
             message: "Failed to add comment"
         });
     }
 };
 
+// Get Comments
 const getComments = async (req, res) => {
     try {
         const { issueId } = req.params;
+
+        if (!mongoose.isValidObjectId(issueId)) {
+            return res.status(400).json({
+                message: "Invalid issue ID"
+            });
+        }
 
         const comments = await Comment.find({ issue: issueId })
             .populate("author", "name email")
@@ -65,11 +84,13 @@ const getComments = async (req, res) => {
             text: comment.text,
             author: isAdmin
                 ? {
-                    name: comment.author.name,
-                    email: comment.author.email
+                    name: comment.author?.name || "Unknown Student",
+                    email: comment.author?.email || ""
                 }
                 : "Anonymous Student",
-            canEdit: comment.author._id.toString() === req.user.id,
+            canEdit: comment.author
+                ? comment.author._id.toString() === req.user.id
+                : false,
             createdAt: comment.createdAt
         }));
 
@@ -79,29 +100,41 @@ const getComments = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Get comments error:", error.message);
+
         res.status(500).json({
             message: "Failed to fetch comments"
         });
     }
 };
 
+// Update Comment
 const updateComment = async (req, res) => {
     try {
         const { text } = req.body;
+        const { commentId } = req.params;
 
-        if (!text || !text.trim()) {
+        if (!mongoose.isValidObjectId(commentId)) {
+            return res.status(400).json({
+                message: "Invalid comment ID"
+            });
+        }
+
+        if (typeof text !== "string" || !text.trim()) {
             return res.status(400).json({
                 message: "Comment cannot be empty"
             });
         }
 
-        if (text.trim().length > 1000) {
+        const cleanText = text.trim();
+
+        if (cleanText.length > 1000) {
             return res.status(400).json({
                 message: "Comment cannot exceed 1000 characters"
             });
         }
 
-        const comment = await Comment.findById(req.params.commentId);
+        const comment = await Comment.findById(commentId);
 
         if (!comment) {
             return res.status(404).json({
@@ -117,7 +150,7 @@ const updateComment = async (req, res) => {
             });
         }
 
-        comment.text = text.trim();
+        comment.text = cleanText;
         await comment.save();
 
         res.status(200).json({
@@ -131,15 +164,26 @@ const updateComment = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Update comment error:", error.message);
+
         res.status(500).json({
             message: "Failed to update comment"
         });
     }
 };
 
+// Delete Comment
 const deleteComment = async (req, res) => {
     try {
-        const comment = await Comment.findById(req.params.commentId);
+        const { commentId } = req.params;
+
+        if (!mongoose.isValidObjectId(commentId)) {
+            return res.status(400).json({
+                message: "Invalid comment ID"
+            });
+        }
+
+        const comment = await Comment.findById(commentId);
 
         if (!comment) {
             return res.status(404).json({
@@ -156,13 +200,15 @@ const deleteComment = async (req, res) => {
             });
         }
 
-        await Comment.findByIdAndDelete(req.params.commentId);
+        await Comment.findByIdAndDelete(commentId);
 
         res.status(200).json({
             message: "Comment deleted successfully"
         });
 
     } catch (error) {
+        console.error("Delete comment error:", error.message);
+
         res.status(500).json({
             message: "Failed to delete comment"
         });
