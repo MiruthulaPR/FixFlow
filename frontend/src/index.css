@@ -1,0 +1,545 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    font-family: 'DM Sans', sans-serif;
+    color: #1e293b;
+    background: #f5f7fb;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    background: #f5f7fb;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+a {
+    color: #5145cd;
+    text-decoration: none;
+}
+
+/* Authentication pages */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #eef0ff, #f8faff, #e8f5ff);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 12px 45px rgba(35, 45, 90, 0.09);
+}
+
+.auth-card h1 {
+    color: #5145cd;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.auth-tagline {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.auth-card h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.auth-card > p:not(.auth-tagline) {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.auth-card form,
+.form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dbe1ed;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    color: #1e293b;
+    transition: border 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #6658df;
+    box-shadow: 0 0 0 3px rgba(102, 88, 223, 0.1);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.auth-card button,
+.form-card form > button,
+.issue-card-bottom button {
+    padding: 12px;
+    background: #5145cd;
+    color: white;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.auth-card button:hover,
+.form-card form > button:hover,
+.issue-card-bottom button:hover {
+    background: #4035ad;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+}
+
+/* Navigation */
+
+.navbar {
+    min-height: 72px;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-bottom: 1px solid #e9edf5;
+}
+
+.navbar h2 {
+    color: #5145cd;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-actions span {
+    color: #475569;
+    font-size: 14px;
+}
+
+.nav-actions button {
+    padding: 9px 18px;
+    color: white;
+    background: #5145cd;
+    border-radius: 8px;
+}
+
+/* Dashboard */
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 25px;
+}
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-container h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.dashboard-container > p,
+.dashboard-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.primary-link {
+    padding: 12px 18px;
+    background: #5145cd;
+    color: white;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.issue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.issue-card,
+.admin-issue-card,
+.stat-card,
+.analytics-card {
+    background: white;
+    border: 1px solid #e9edf5;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 15px rgba(30, 41, 59, 0.03);
+}
+
+.issue-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.category-tag,
+.status-tag {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.category-tag {
+    color: #5145cd;
+    background: #efedff;
+}
+
+.status-tag {
+    color: #a16207;
+    background: #fef3c7;
+}
+
+.status-tag.in-progress {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.status-tag.resolved {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.issue-card h3,
+.admin-issue-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.issue-card > p,
+.admin-issue-card > p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.issue-details {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #64748b;
+    font-size: 12px;
+    padding: 14px 0;
+    border-top: 1px solid #edf0f5;
+}
+
+.issue-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.issue-card-bottom span {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.issue-card-bottom button {
+    padding: 9px 17px;
+}
+
+/* Report form */
+
+.form-page {
+    min-height: 100vh;
+    padding: 35px 20px;
+    background: #f5f7fb;
+}
+
+.form-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(30, 41, 59, 0.06);
+}
+
+.form-card > a {
+    display: inline-block;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.form-card h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.form-card > p {
+    color: #64748b;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.secondary-button {
+    padding: 12px;
+    background: #eeedff;
+    color: #5145cd;
+    border: 1px solid #d9d5ff;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.similar-issues {
+    padding: 16px;
+    background: #f8f7ff;
+    border: 1px solid #dedaff;
+    border-radius: 10px;
+}
+
+.similar-issues h3 {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.similar-item {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: white;
+    border: 1px solid #e7e5ff;
+    border-radius: 8px;
+}
+
+.similar-item p,
+.similar-item span {
+    display: block;
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.similar-issues > p {
+    color: #5145cd;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+/* Admin dashboard */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.stat-card strong {
+    font-size: 32px;
+    color: #5145cd;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.analytics-card h2 {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.analytics-card p {
+    color: #64748b;
+    font-size: 14px;
+    padding: 9px 0;
+    border-bottom: 1px solid #f0f1f5;
+}
+
+.admin-issues h2 {
+    margin-bottom: 20px;
+}
+
+.admin-issue-card {
+    margin-bottom: 16px;
+}
+
+.admin-controls {
+    display: flex;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.admin-controls label {
+    flex: 1;
+}
+
+.admin-controls select {
+    display: block;
+    margin-top: 8px;
+}
+
+/* Messages */
+
+.error-message {
+    color: #dc2626;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.success-message {
+    color: #15803d;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .auth-card,
+    .form-card {
+        padding: 25px 20px;
+    }
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .nav-actions span {
+        font-size: 12px;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-container {
+        padding: 25px 16px;
+    }
+
+    .dashboard-container h1 {
+        font-size: 25px;
+    }
+
+    .admin-controls {
+        flex-direction: column;
+    }
+}
+
+/* Community Comments */
+
+.comments-section {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #e9edf5;
+}
+
+.comments-section h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.comments-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.comments-section form button,
+.comment-card button {
+    padding: 8px 13px;
+    margin: 5px 5px 5px 0;
+    background: #5145cd;
+    color: white;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.comment-card {
+    padding: 13px;
+    margin-top: 12px;
+    background: #f8f9fc;
+    border-radius: 9px;
+}
+
+.comment-card p {
+    margin-top: 7px;
+    font-size: 13px;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.comment-card strong {
+    font-size: 13px;
+}
