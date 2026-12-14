@@ -56,6 +56,28 @@ FixFlow provides a centralized platform for reporting, discussing, supporting, a
 
 ## Project Architecture
 
+## Application Screenshots
+
+### 1. Student Dashboard
+Students can view reported campus issues, their status, priorities, and community support.
+
+![Student Dashboard](screenshots/student-dashboard.png)
+
+### 2. Report Issue
+Students can submit new campus problems using the issue reporting form.
+
+![Report Issue](screenshots/report-issue.png)
+
+### 3. Duplicate Awareness
+The application identifies potentially similar reports and suggests existing issues before a new report is submitted.
+
+![Duplicate Awareness](screenshots/duplicate-awareness.png)
+
+### 4. Admin Campus Pulse Dashboard
+Administrators can monitor campus issues, view statistics, and prioritize problems.
+
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
 The project follows a separate frontend and backend architecture.
 
 ```text
