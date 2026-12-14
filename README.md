@@ -13,6 +13,7 @@ FixFlow provides a centralized platform for reporting, discussing, supporting, a
 ## Features
 
 ### Student Features
+
 - Student registration and login.
 - Create and view campus issue reports.
 - Browse issues reported by other students.
@@ -23,6 +24,7 @@ FixFlow provides a centralized platform for reporting, discussing, supporting, a
 - Receive duplicate awareness suggestions before submitting a report.
 
 ### Admin Features
+
 - Secure administrator login.
 - View campus issue statistics through the Campus Pulse dashboard.
 - View issue counts by status, category, and location.
@@ -32,6 +34,7 @@ FixFlow provides a centralized platform for reporting, discussing, supporting, a
 - Moderate comments.
 
 ### Additional Features
+
 - Role-based access control.
 - Input validation and error handling.
 - Password hashing.
@@ -52,31 +55,9 @@ FixFlow provides a centralized platform for reporting, discussing, supporting, a
 | Authentication | JSON Web Token (JWT) |
 | Password security | bcryptjs |
 | Security | Helmet, express-rate-limit, CORS |
-| Development tools | VS Code, Git, GitHub |
+| Development tools | VS Code, Git, GitHub, Code0 |
 
 ## Project Architecture
-
-## Application Screenshots
-
-### 1. Student Dashboard
-Students can view reported campus issues, their status, priorities, and community support.
-
-![Student Dashboard](screenshots/student-dashboard.png)
-
-### 2. Report Issue
-Students can submit new campus problems using the issue reporting form.
-
-![Report Issue](screenshots/report-issue.png)
-
-### 3. Duplicate Awareness
-The application identifies potentially similar reports and suggests existing issues before a new report is submitted.
-
-![Duplicate Awareness](screenshots/duplicate-awareness.png)
-
-### 4. Admin Campus Pulse Dashboard
-Administrators can monitor campus issues, view statistics, and prioritize problems.
-
-![Admin Dashboard](screenshots/admin-dashboard.png)
 
 The project follows a separate frontend and backend architecture.
 
@@ -102,7 +83,9 @@ FixFlow/
 │   │   └── ...
 │   └── package.json
 │
-└── .gitignore
+├── screenshots/
+├── .gitignore
+└── README.md
 ```
 
 **Architecture overview:**
@@ -113,6 +96,32 @@ FixFlow/
 4. Middleware handles authentication, authorization, and security.
 5. Mongoose communicates with MongoDB.
 6. MongoDB stores users, issues, comments, and support records.
+
+## Application Screenshots
+
+### 1. Student Dashboard
+
+Students can view reported campus issues, their status, priorities, and community support.
+
+![Student Dashboard](screenshots/student-dashboard.png)
+
+### 2. Report Issue
+
+Students can submit new campus problems using the issue reporting form.
+
+![Report Issue](screenshots/report-issue.png)
+
+### 3. Duplicate Awareness
+
+The application identifies potentially similar reports and suggests existing issues before a new report is submitted.
+
+![Duplicate Awareness](screenshots/duplicate-awareness.png)
+
+### 4. Admin Campus Pulse Dashboard
+
+Administrators can monitor campus issues, view statistics, and prioritize problems.
+
+![Admin Dashboard](screenshots/admin-dashboard.png)
 
 ## Installation and Setup
 
@@ -240,6 +249,13 @@ Code0 was used as an AI-assisted development tool during project development.
 - Distinguished intended community-support functionality from actual security concerns.
 - Verified existing duplicate-search escaping and comment ownership restrictions.
 - Used the review to guide improvements to input validation, rate limiting, CORS, security headers, and authentication checks.
+
+### Activity 3 – Final Read-Only Review
+
+- Asked Code0 to review the current backend APIs, authentication, authorization, validation, security middleware, and frontend-backend integration.
+- Requested evidence-based findings, recommended fixes, and missing test cases.
+- Independently examined the review findings and distinguished genuine issues from intended application behaviour and optional improvements.
+- Confirmed that no files were modified during this final review.
 
 Code0 suggestions were reviewed rather than accepted blindly. Changes were tested independently.
 
